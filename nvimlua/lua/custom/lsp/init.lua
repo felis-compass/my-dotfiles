@@ -209,7 +209,33 @@ return {
 			-- nixd isn't installable via mason. If it's already on $PATH (e.g. provided
 			-- by home-manager/NixOS), prefer it; otherwise fall back to nil_ls via mason.
 			if vim.fn.executable("nixd") == 1 then
-				-- servers.nixd = {}
+				local nixos_name = os.getenv("NIX_NIXOS_CONFIG_PROFILE_NAME") or "default"
+				local hm_name = os.getenv("NIX_HM_CONFIG_PROFILE_NAME") or "default"
+
+				local nixd_lsp_conf = {
+					cmd = { "nixd" },
+					filetypes = { "nix" },
+					root_markers = { "flake.nix", ".git" },
+					settings = {
+						nixd = {
+							nixpkgs = {
+								expr = "import <nixpkgs> { }",
+							},
+							formatting = {
+								command = { "nixfmt" },
+							},
+							options = {
+								nixos = {
+									expr = string.format("(builtins.getFlake (toString ./.)).nixosConfigurations.'%s'.options", nixos_name),
+								},
+								home_manager = {
+									expr = string.format('(builtins.getFlake (toString ./.)).homeConfigurations."%s".options', hm_name),
+								},
+							},
+						},
+					},
+				}
+				vim.lsp.config("nixd", nixd_lsp_conf)
 				vim.lsp.enable("nixd")
 			else
 				servers.nil_ls = {}
@@ -308,7 +334,6 @@ return {
 			-- }
 
 			servers.terraformls = {}
-
 
 			-- Clangd managed independantly, let Nix Shell or host system handle the install of clangd
 			vim.lsp.enable("clangd")
