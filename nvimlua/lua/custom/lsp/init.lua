@@ -226,7 +226,7 @@ return {
 							},
 							options = {
 								nixos = {
-									expr = string.format("(builtins.getFlake (toString ./.)).nixosConfigurations.'%s'.options", nixos_name),
+									expr = string.format('(builtins.getFlake (toString ./.)).nixosConfigurations."%s".options', nixos_name),
 								},
 								home_manager = {
 									expr = string.format('(builtins.getFlake (toString ./.)).homeConfigurations."%s".options', hm_name),
