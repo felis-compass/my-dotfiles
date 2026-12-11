@@ -10,7 +10,7 @@ return {
 			"nvim-treesitter/nvim-treesitter",
 		},
 		config = function()
-			local height = 0.4
+			local width = 0.4
 			local agent, agents, ollama_model
 
 			if profiles.enabled("ai_nonfree") then
@@ -45,23 +45,16 @@ return {
 					cli = { agent = agent, agents = agents, opts = { auto_insert = true } },
 				},
 				display = {
-					cli = { window = { layout = "horizontal", position = "bottom", height = height } },
+					cli = { window = { layout = "vertical", position = "right", width = width, opts = { winfixwidth = true } } },
 				},
 			})
 
-			-- The horizontal layout splits whichever window is current, such as
-			-- neo-tree, so move the agent to a full-width pane at the bottom. <C-z>
-			-- would suspend the agent with no shell around it to `fg` it back.
+			-- <C-z> would suspend the agent with no shell around it to `fg` it back.
 			vim.api.nvim_create_autocmd("User", {
 				pattern = "CodeCompanionCLIOpened",
 				group = vim.api.nvim_create_augroup("custom-ai-agent-window", { clear = true }),
 				callback = function(event)
 					vim.keymap.set("t", "<C-z>", "<Nop>", { buffer = event.data.bufnr })
-					local win = vim.fn.bufwinid(event.data.bufnr)
-					vim.api.nvim_win_call(win, function()
-						vim.cmd("wincmd J")
-					end)
-					vim.api.nvim_win_set_height(win, math.floor(vim.o.lines * height))
 				end,
 			})
 
