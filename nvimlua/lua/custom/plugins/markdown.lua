@@ -39,6 +39,14 @@ return {
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
 		ft = { "markdown", "codecompanion" },
+		keys = {
+			{
+				"<leader>tm",
+				"<cmd>RenderMarkdown buf_toggle<CR>",
+				ft = { "markdown", "codecompanion" },
+				desc = "[T]oggle [M]arkdown render",
+			},
+		},
 		config = function(_, opts)
 			require("render-markdown").setup(opts)
 			add_table_row_separators()
