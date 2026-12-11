@@ -104,7 +104,7 @@ return {
 				provider = "openai_compatible"
 				provider_options = {
 					openai_compatible = {
-						api_key = "OPENROUTER_API_KEY",
+						api_key = "OPENROUTER_IC_API_KEY",
 						end_point = "https://openrouter.ai/api/v1/chat/completions",
 						model = "anthropic/claude-haiku-5.5",
 						name = "OpenRouter",
